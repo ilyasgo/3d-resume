@@ -42,7 +42,7 @@ export const WORKS: Record<'nl' | 'en', WorksLang> = {
         id: 'projects',
         no: '01',
         title: 'Mijn projecten',
-        tagline: 'AI · Veilig browsen · 3D',
+        tagline: 'AI · Veilig browsen',
         items: [
           {
             name: 'NextMealAI',
@@ -66,12 +66,6 @@ export const WORKS: Record<'nl' | 'en', WorksLang> = {
             description:
               'Een veilige browser voor kinderen van 3 tot 12 jaar, bedoeld voor scholen in West-Vlaanderen. Met Mini (3-5), Kids (6-9) en Junior (10-12), een ouderpaneel en een klasmodus. Geen advertenties, geen tracking en geen gegevens over kinderen; alleen goedgekeurde websites.',
           },
-          {
-            name: '3D-portfolio',
-            meta: 'Dit 3D-cv',
-            slug: '3d-portfolio',
-            description: 'Dit portfolio is mijn cv in 3D-vorm.',
-          },
         ],
       },
     ],
@@ -89,7 +83,7 @@ export const WORKS: Record<'nl' | 'en', WorksLang> = {
         id: 'projects',
         no: '01',
         title: 'My projects',
-        tagline: 'AI · Safe browsing · 3D',
+        tagline: 'AI · Safe browsing',
         items: [
           {
             name: 'NextMealAI',
@@ -112,12 +106,6 @@ export const WORKS: Record<'nl' | 'en', WorksLang> = {
             tags: ['Mini 3-5', 'Kids 6-9', 'Junior 10-12', 'Parent panel', 'Classroom mode'],
             description:
               'A safe browser for children aged 3 to 12, for schools in West Flanders. Includes Mini (3-5), Kids (6-9), and Junior (10-12), a parent panel, and a classroom mode. No ads, no tracking, and no data about children; only approved websites.',
-          },
-          {
-            name: '3D Portfolio',
-            meta: 'This 3D resume',
-            slug: '3d-portfolio',
-            description: 'This portfolio is my resume in 3D.',
           },
         ],
       },
