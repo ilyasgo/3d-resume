@@ -1,5 +1,5 @@
 // 时间轴聚焦锚点：glb 内 `focus-*` 空对象的名字，按顺序对应履历 entries（Resume.tsx）。
-// 这是「履历条数 / 相机停靠点」的唯一真源——Scene.tsx 与 Resume.tsx 都从这里取，
+// This is the single source for the résumé entries and camera stops used by Scene.tsx and Resume.tsx.
 // 增删履历时只改这里 + Resume.tsx 的 entries，其余（节点数 M、帧区间）由 Scene.tsx 自动推导。
 //
 // 相机动画（glb 里的 CameraAction）帧约定：

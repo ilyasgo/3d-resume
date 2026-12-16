@@ -3,7 +3,7 @@
   --muted: rgba(244, 241, 234, 0.6);
   --panel: rgba(12, 16, 24, 0.72);
   --line: rgba(244, 241, 234, 0.14);
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
 * {
@@ -177,14 +177,14 @@ canvas {
   }
 }
 
-/* ---------- 首屏装饰画框 + 角标元数据 ---------- */
+/* ---------- Quiet hero frame ---------- */
 .hero-chrome {
   --m: clamp(16px, 2.4vh, 30px);
   position: fixed;
   inset: 0;
   z-index: 12;
   pointer-events: none;
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
 /* 发丝内框 */
@@ -192,77 +192,6 @@ canvas {
   position: absolute;
   inset: var(--m);
   border: 1px solid rgba(244, 241, 234, 0.1);
-}
-
-/* 四角定位标 “+” */
-.hero-mark {
-  position: absolute;
-  font-size: 13px;
-  line-height: 1;
-  color: rgba(244, 241, 234, 0.32);
-}
-.hero-mark.tl {
-  top: var(--m);
-  left: var(--m);
-  transform: translate(-50%, -50%);
-}
-.hero-mark.tr {
-  top: var(--m);
-  right: var(--m);
-  transform: translate(50%, -50%);
-}
-.hero-mark.bl {
-  bottom: var(--m);
-  left: var(--m);
-  transform: translate(-50%, 50%);
-}
-.hero-mark.br {
-  bottom: var(--m);
-  right: var(--m);
-  transform: translate(50%, 50%);
-}
-
-/* 角标元数据小字 */
-.hero-meta {
-  position: absolute;
-  font-size: clamp(9px, 0.9vw, 11px);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  line-height: 1.6;
-  color: rgba(244, 241, 234, 0.46);
-}
-.hero-meta .hm-name {
-  display: block;
-  text-transform: none;
-  letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
-}
-.hm-tl {
-  top: calc(var(--m) + 16px);
-  left: calc(var(--m) + 20px);
-}
-.hm-tr {
-  top: calc(var(--m) + 16px);
-  right: calc(var(--m) + 20px);
-  text-align: right;
-}
-.hm-bl {
-  bottom: calc(var(--m) + 16px);
-  left: calc(var(--m) + 20px);
-}
-.hm-right {
-  top: 50%;
-  right: calc(var(--m) + 7px);
-  writing-mode: vertical-rl;
-  transform: translateY(-50%);
-  letter-spacing: 0.3em;
-}
-
-/* 窄屏隐藏侧边竖排，避免拥挤 */
-@media (max-width: 640px) {
-  .hm-right {
-    display: none;
-  }
 }
 
 /* ---------- About 叠层（标题 Rancho + 正文 Cormorant Upright） ---------- */
@@ -273,6 +202,16 @@ canvas {
 }
 /* 入场动画放内层：其 fill:both 只锁内层 opacity，不影响外层滚动 opacity */
 .about-intro {
+  width: min(720px, 92vw);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(16px, 2.8vh, 26px) clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  border-radius: 18px;
+  background: rgba(10, 14, 22, 0.82);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   animation: fadeDown 1.8s ease both;
 }
 
@@ -288,38 +227,40 @@ canvas {
 
 .about-body {
   margin: 0.5em auto 0;
-  max-width: min(660px, 88vw);
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
+  max-width: min(740px, 88vw);
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-weight: 500;
-  font-size: clamp(8px, 1.05vw, 16px);
-  line-height: 1.2;
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.55;
   color: var(--ink);
 }
 
-/* 正文内 ZOOOP 链接：容器是 pointer-events:none，链接需单独开启可点 */
-.about-link {
-  pointer-events: auto;
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(244, 241, 234, 0.45);
-  transition: color 0.2s ease, border-color 0.2s ease;
+.about-headline {
+  margin: 0.6em auto 0;
+  max-width: min(580px, 88vw);
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgba(244, 241, 234, 0.9);
 }
 
-.about-link:hover {
-  color: #ffd9b3;
-  border-bottom-color: #ffd9b3;
+.about-location {
+  margin: 0.75em auto 0;
+  font-size: clamp(12px, 1.05vw, 15px);
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
 
-/* 中文正文：拉丁衬线字体不含汉字，切到系统中文字体并放大行距 */
-.about[lang='zh'] .about-body {
-  font-family: 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+/* Keep the Dutch and English introduction easy to read. */
+.about[lang='nl'] .about-body {
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(8.8px, 0.92vw, 12.8px);
-  line-height: 1.7;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.6;
   letter-spacing: 0.02em;
 }
 
-/* ---------- 右上角中英切换 ---------- */
+/* ---------- Taalwisselaar ---------- */
 .lang-toggle {
   position: fixed;
   top: 16px;
@@ -327,7 +268,7 @@ canvas {
   z-index: 110;
   min-width: 52px;
   padding: 7px 16px;
-  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -357,7 +298,7 @@ canvas {
   width: min(480px, 90vw);
   margin: 0 6vw 0 auto;
   text-align: left;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-weight: 600;
   font-size: clamp(28px, 5vw, 56px);
   letter-spacing: 0.02em;
@@ -390,7 +331,7 @@ canvas {
 }
 
 .tl-entry:last-child {
-  /* 末条（zooop）尾部空间：与 .resume 底部 padding 合计约 70vh，
+  /* Laatste tijdlijnitem krijgt extra ruimte tot de camera de werken bereikt,
      使滚到底时末条顶部正好停在视口 30vh（NODE_LINE）处、动画走满第 250 帧 */
   padding-bottom: 38vh;
 }
@@ -427,25 +368,6 @@ canvas {
   color: var(--ink);
 }
 
-/* HOTSAR / 坏打印机 logo：黑色线稿放在米色卡片上，保证可见且保留品牌原色 */
-.tl-logo-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 5px;
-  background: var(--ink);
-  border-radius: 9px;
-}
-
-.tl-logo-chip img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .tl-role {
   margin-top: 0.35em;
   font-size: 15px;
@@ -469,7 +391,7 @@ canvas {
 }
 
 .tl-points li::before {
-  content: '—';
+  content: '·';
   position: absolute;
   left: 0;
   color: var(--muted);
@@ -489,23 +411,6 @@ canvas {
   color: var(--ink);
 }
 
-/* 自媒体头像 logo */
-.tl-group-logo {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.tl-group-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .tl-group-sub {
   font-size: 12px;
   font-weight: 400;
@@ -513,60 +418,9 @@ canvas {
   color: var(--muted);
 }
 
-/* 平台 logo 一排 */
-.tl-logos {
-  display: flex;
-  gap: 12px;
-  margin-top: 1.4em;
-}
-
-.tl-logo {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: rgba(244, 241, 234, 0.92);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(244, 241, 234, 0.32);
-  border-radius: 50%;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-}
-
-.tl-logo svg {
-  width: 20px;
-  height: 20px;
-}
-
-.tl-logo:hover {
-  color: var(--ink);
-  border-color: rgba(244, 241, 234, 0.4);
-  background: rgba(244, 241, 234, 0.06);
-  transform: translateY(-2px);
-}
-
-/* ZOOOP 动态 logo */
-.zooop-logo-link {
-  pointer-events: auto;
-  display: inline-flex;
-  color: var(--ink);
-  transition: color 0.2s ease;
-}
-
-.zooop-logo-link:hover {
-  color: #ffd9b3;
-}
-
-.zooop-logo {
-  display: block;
-  height: 20.8px;
-  width: auto;
-}
-
-/* 中文履历：行距放宽一点更耐读 */
-.resume[lang='zh'] .tl-points li,
-.resume[lang='zh'] .tl-role {
+/* Nederlandse tijdlijntekst krijgt wat extra regelafstand. */
+.resume[lang='nl'] .tl-points li,
+.resume[lang='nl'] .tl-role {
   line-height: 1.75;
 }
 
@@ -828,7 +682,7 @@ canvas {
 /* ---------- 作品集：编辑式索引 + 全屏接管 ---------- */
 .works {
   position: relative;
-  z-index: 10;
+  z-index: 30;
   /* 横向滑动画廊：竖滚 pin 转横移；暗色由固定 .stage-fog 蒙层随滚动渐暗+模糊 3D */
   --wk-card-w: min(880px, 78vw);
 }
@@ -917,7 +771,7 @@ canvas {
   background: radial-gradient(120% 120% at 30% 25%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-card-cover-no {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-size: clamp(40px, 7vw, 88px);
   font-weight: 600;
   line-height: 1;
@@ -964,7 +818,7 @@ canvas {
   top: clamp(16px, 4vh, 40px);
   left: clamp(24px, 6vw, 80px);
   z-index: 2;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-weight: 600;
   font-size: clamp(22px, 3vw, 38px);
   letter-spacing: 0.02em;
@@ -1127,9 +981,68 @@ canvas {
   letter-spacing: 0.04em;
 }
 
-/* 中文作品区：行距放宽 */
-.works[lang='zh'] .wk-line-name {
+/* Nederlandse projectnamen krijgen wat extra regelafstand. */
+.works[lang='nl'] .wk-line-name {
   line-height: 1.5;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 20;
+  padding: 42px 24px 32px;
+  text-align: center;
+  color: rgba(244, 241, 234, 0.52);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.site-footer a {
+  pointer-events: auto;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.32);
+}
+
+.site-footer a:hover {
+  color: #ffd9b3;
+  border-bottom-color: #ffd9b3;
+}
+
+.contact-section {
+  position: relative;
+  z-index: 20;
+  width: min(820px, 88vw);
+  margin: 0 auto;
+  padding: 10vh 0 7vh;
+  text-align: center;
+}
+
+.contact-title {
+  margin-bottom: 1.1em;
+  font-family: 'Mansalva', cursive;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.7;
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.contact-list a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.25);
+}
+
+.contact-list a:hover {
+  color: #ffd9b3;
+  border-bottom-color: #ffd9b3;
 }
 
 /* ---------- 作品全屏沉浸详情 ---------- */
@@ -1210,6 +1123,20 @@ canvas {
   object-fit: cover;
   display: block;
 }
+.wk-detail-banner.is-logo {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: clamp(20px, 4vh, 36px);
+  background: #f1f0eb;
+}
+.wk-detail-banner.is-logo img {
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  max-width: min(100%, 360px);
+  max-height: min(36vh, 360px);
+}
 .wk-detail-banner.is-ph {
   display: grid;
   place-items: center;
@@ -1217,7 +1144,7 @@ canvas {
   background: radial-gradient(120% 120% at 30% 20%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-detail-ph-text {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Cormorant Upright', Georgia, serif;
   font-size: clamp(28px, 5vw, 72px);
   font-weight: 600;
   line-height: 1.1;
@@ -1448,7 +1375,7 @@ canvas {
 }
 
 /* ==================================================================
-   移动端适配（≤640px）——置于文件末尾，确保覆盖前面同优先级的基础规则
+   Mobile layout (up to 640px) is at the end so these rules override earlier styles.
    ================================================================== */
 @media (max-width: 640px) {
   /* 3) 时间轴文案可读性：每条履历文字落在一块圆角深色半透卡片（tl-body）上，

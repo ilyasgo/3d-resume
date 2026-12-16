@@ -87,7 +87,7 @@ function Lights() {
         rotationX={0}
         rotationY={0}
         rotationZ={0}
-        asBackground={false}
+        asBackground={true}
         bgIntensity={0.4}
         bgBlur={0}
       />
@@ -160,6 +160,17 @@ function Man2({
       if (o.isMesh) {
         o.castShadow = true
         o.receiveShadow = true
+        if (/^sticker\d+$/.test(o.name)) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material]
+          mats.forEach((mat: any) => {
+            if ('emissive' in mat && mat.map) {
+              mat.emissive.setRGB(0.35, 0.35, 0.35)
+              mat.emissiveMap = mat.map
+              mat.emissiveIntensity = 0.35
+              mat.needsUpdate = true
+            }
+          })
+        }
       }
       if (o.isCamera) glbCam = o
       // 首页锚点：兼容旧名 focus-start 与 intro3d 统一命名 focus-0
@@ -302,7 +313,7 @@ function Man2({
       anchorEls.current = POINTS.map((n) => document.querySelector(`[data-point="${n}"]`))
     }
     const els = anchorEls.current
-    // 节点停顿：对每段滚动做停顿重映射——靠近某节点的一段滚动里 s 保持不变（停顿），
+    // Pause remapping for each scroll segment keeps s steady near each camera stop,
     // 段中部快速过渡到下一节点。只改"滚动→s"的节奏，glb 动画仍是 s 的线性函数。
     const d = THREE.MathUtils.clamp(cam.dwell, 0, 0.49)
     const dwell = (t: number) => {
@@ -333,8 +344,8 @@ function Man2({
       }
     }
     // 2) 帧驱动：先算"目标帧"（履历/作品统一，交界处两侧都是 RESUME_FRAMES → 连续），
-    //    再对最终帧做一次缓动——避免之前"平滑 s + 直读 rectTop"两路径不一致导致的瞬跳。
-    //    履历区 0–RESUME_FRAMES（节点 i→(i+1)·50）；作品区 = 入场（屏幕滑入）+ 首板块横移，直到末帧
+    //    then ease the final frame to avoid jumps between the smoothed scroll and rectTop paths.
+    //    Résumé frames run from 0 to RESUME_FRAMES; Works then enters and slides through its first panel.
     let frameTarget = THREE.MathUtils.clamp((sTarget + 1) * FRAMES_PER_NODE, 0, RESUME_FRAMES)
     let inWorks = false
     if (!galleryEl.current) galleryEl.current = document.querySelector('.wk-gallery')
@@ -452,8 +463,12 @@ function Man2({
           camera.translateX(-dist * cam.mobileTimelineShift * tlWeight)
         }
       }
-      if (camera.fov !== glbCam.fov) {
-        camera.fov = glbCam.fov
+      // Bring the character closer on the opening frame, then ease back to the authored resume framing.
+      const openingZoom = isMobile.current ? 1.5 : 1.3
+      const openingBlend = 1 - THREE.MathUtils.smoothstep(frame, 0, FRAMES_PER_NODE)
+      const targetFov = glbCam.fov / THREE.MathUtils.lerp(1, openingZoom, openingBlend)
+      if (camera.fov !== targetFov) {
+        camera.fov = targetFov
         camera.updateProjectionMatrix()
       }
     }
@@ -503,7 +518,7 @@ function Man2({
 }
 
 // 后处理：DepthOfField → Bloom → SMAA。
-// DoF 焦点逐帧跟随 focusRef（自动对焦）；30–220 帧间收紧清晰范围、加大虚化。
+// DoF focus follows focusRef; the previous setup tightened focus between frames 30 and 220.
 function Post2({
   focusRef,
   frameRef,
@@ -516,9 +531,9 @@ function Post2({
   dofRangeRef: MutableRefObject<number>
 }) {
   const post = {
-    bloomIntensity: 0.6,
+    bloomIntensity: 0.35,
     bloomThreshold: 0.82,
-    dof: true,
+    dof: false,
     startBokeh: 7.4,
     startRange: 2.0,
     focusBokeh: 11.0,

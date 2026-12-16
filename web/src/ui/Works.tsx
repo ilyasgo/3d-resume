@@ -9,11 +9,24 @@ import { getWorkDoc } from '../data/workDocs'
 const EASE = [0.22, 1, 0.36, 1]
 
 // 极简清单的一行：作品名靠左、数据(播放量/标签)靠右、发丝线分隔；整行可点开全屏详情
-function WorkLine({ item, onOpen }: { item: WorkListItem; onOpen: (item: WorkListItem) => void }) {
+function WorkLine({
+  item,
+  openLabel,
+  onOpen,
+}: {
+  item: WorkListItem
+  openLabel: string
+  onOpen: (item: WorkListItem) => void
+}) {
   const hasMeta = item.meta || (item.tags && item.tags.length)
   return (
     <li className="wk-line">
-      <button className="wk-line-btn" onClick={() => onOpen(item)}>
+      <button
+        type="button"
+        className="wk-line-btn"
+        aria-label={`${item.name}: ${openLabel}`}
+        onClick={() => onOpen(item)}
+      >
         <span className="wk-line-name">{item.name}</span>
         {hasMeta && (
           <span className="wk-line-meta">
@@ -64,7 +77,7 @@ function SectionCard({
   )
 }
 
-// 板块内的作品清单（items 扁平 / groups 分组 / awards · footer 底部小字）
+// 项目清单
 function SectionWorks({
   section,
   data,
@@ -79,34 +92,11 @@ function SectionWorks({
       {section.items && (
         <ul className="wk-list">
           {section.items.map((it, i) => (
-            <WorkLine key={i} item={it} onOpen={onOpen} />
+            <WorkLine key={i} item={it} openLabel={data.openLabel} onOpen={onOpen} />
           ))}
         </ul>
       )}
 
-      {section.groups &&
-        section.groups.map((g, gi) => (
-          <div key={gi} className="wk-sub">
-            <div className="wk-sub-head">{g.heading}</div>
-            <ul className="wk-list">
-              {g.items.map((it, i) => (
-                <WorkLine key={i} item={{ name: it }} onOpen={onOpen} />
-              ))}
-            </ul>
-          </div>
-        ))}
-
-      {(section.awards || section.footer) && (
-        <div className="wk-foot">
-          {section.awards && (
-            <p className="wk-foot-line">
-              <span className="wk-foot-label">{data.awardsLabel}</span>
-              <span className="wk-foot-val accent">{section.awards.join('  ·  ')}</span>
-            </p>
-          )}
-          {section.footer && <p className="wk-foot-line">{section.footer}</p>}
-        </div>
-      )}
     </div>
   )
 }
@@ -125,10 +115,11 @@ function WorkDetail({
   const [bannerError, setBannerError] = useState(false)
   const doc = getWorkDoc(item.slug)
   const title = (doc && doc.title) || item.name
-  const banner = doc && doc.banner
+  const banner = (doc && doc.banner) || item.image
+  const description = doc?.body || item.description || data.detailPlaceholder
   // 有 md 详情时展示完整信息；无 md 时详情页只保留标题 + 统一占位文案
-  const link = doc ? doc.link || item.link : null
-  const tags = doc ? doc.tags || item.tags : null
+  const link = doc?.link || item.link || null
+  const tags = doc?.tags || item.tags || null
   // 副标题不含年份；标签单独做 badge 展示
   const sub = doc ? [item.meta, doc.role].filter(Boolean).join('  ·  ') : ''
 
@@ -149,13 +140,13 @@ function WorkDetail({
         exit={{ opacity: 0, scale: 0.99, y: 6 }}
         transition={{ duration: 0.42, ease: EASE }}
       >
-        <button className="wk-detail-close" onClick={onClose} aria-label={data.closeLabel}>
+        <button type="button" className="wk-detail-close" onClick={onClose} aria-label={data.closeLabel}>
           ✕
         </button>
 
         {banner && !bannerError ? (
-          <div className="wk-detail-banner">
-            <img src={banner} alt={title} onError={() => setBannerError(true)} />
+          <div className={`wk-detail-banner${item.image ? ' is-logo' : ''}`}>
+            <img src={banner} alt={item.imageAlt || title} onError={() => setBannerError(true)} />
           </div>
         ) : (
           <div className="wk-detail-banner is-ph" aria-hidden="true">
@@ -185,16 +176,7 @@ function WorkDetail({
               </ReactMarkdown>
             </div>
           ) : (
-            // 无 md：演示详情页支持的组件 —— 介绍文本 + 图片/视频占位 + 跳转按钮
-            <>
-              <p className="wk-detail-desc">{data.detailPlaceholder}</p>
-              <div className="wk-detail-ph-img" aria-hidden="true">
-                <span className="wk-detail-ph-img-label">{data.phImageLabel}</span>
-              </div>
-              <span className="wk-detail-link is-ph" role="button" aria-disabled="true">
-                {data.phButtonLabel} <span aria-hidden="true">↗</span>
-              </span>
-            </>
+            <p className="wk-detail-desc">{description}</p>
           )}
 
           {link && (
@@ -213,7 +195,7 @@ function WorkDetail({
   )
 }
 
-export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef: Ref<HTMLElement> }) {
+export default function Works({ lang, innerRef }: { lang: 'nl' | 'en'; innerRef: Ref<HTMLElement> }) {
   const data = WORKS[lang]
   const sections = data.sections
   const count = sections.length

@@ -1,29 +1,12 @@
-// 作品集数据（双语）。5 大板块 → 点击展开作品详情。
-// 纯数据驱动：增删板块 / 作品只改本文件，Works.jsx 仅负责渲染。
-//
-// 板块字段：
-//   id        唯一标识（用于 framer layoutId 共享元素动画）
-//   no        编号 '01'…'05'
-//   title     板块标题
-//   tagline   索引行右侧一句话
-//   items[]   扁平作品列表：{ name, meta?, tags?, link? }
-//             点击 item 弹出全屏详情，可补充可选媒体/文案字段：
-//             { image?, video?, year?, desc? }（缺省时媒体用占位、简介回退 meta/标签）
-//   groups[]  分组作品（与 items 二选一）：{ heading, items: string[] }
-//   awards[]  奖项 chip（可选）
-//   footer    底部技术/备注一行（可选）
-
 export interface WorkListItem {
   name: string
   meta?: string
+  description?: string
+  image?: string
+  imageAlt?: string
   tags?: string[]
   link?: string
   slug?: string
-}
-
-export interface WorkGroup {
-  heading: string
-  items: string[]
 }
 
 export interface WorkSection {
@@ -31,10 +14,7 @@ export interface WorkSection {
   no: string
   title: string
   tagline: string
-  items?: WorkListItem[]
-  groups?: WorkGroup[]
-  awards?: string[]
-  footer?: string
+  items: WorkListItem[]
 }
 
 export interface WorksLang {
@@ -42,182 +22,107 @@ export interface WorksLang {
   closeLabel: string
   openLabel: string
   hint: string
-  awardsLabel: string
   visitLabel: string
   detailPlaceholder: string
-  phImageLabel: string
-  phButtonLabel: string
   countLabel: (n: number) => string
   sections: WorkSection[]
 }
 
-export const WORKS: Record<'zh' | 'en', WorksLang> = {
-  zh: {
-    title: 'Works',
-    closeLabel: '返回',
-    openLabel: '展开作品',
-    hint: '继续下滑',
-    awardsLabel: '获奖',
-    visitLabel: '访问作品',
-    detailPlaceholder: '你的作品介绍',
-    phImageLabel: '图片 / 视频',
-    phButtonLabel: '跳转按钮',
-    countLabel: (n) => `${n} 件作品`,
+export const WORKS: Record<'nl' | 'en', WorksLang> = {
+  nl: {
+    title: 'Projecten',
+    closeLabel: 'Sluiten',
+    openLabel: 'Project openen',
+    hint: 'Scroll verder',
+    visitLabel: 'Bekijk project',
+    detailPlaceholder: 'Meer informatie over dit project volgt.',
+    countLabel: (n) => `${n} projecten`,
     sections: [
       {
-        id: 'ad',
+        id: 'projects',
         no: '01',
-        title: '广告项目',
-        tagline: '坏打印机工作室',
-        items: [
-          { name: '谁在弹古琴', meta: '互动项目', slug: 'guqin' },
-          { name: '新加坡联合早报 · 校园时光机', meta: '互动项目', slug: 'time-machine' },
-          { name: '动画合集', meta: '动画', slug: 'animation-collection' },
-          { name: '其他作品', slug: 'other-works' },
-        ],
-        awards: ['虎啸奖', 'FWA', 'Awwwards'],
-      },
-      {
-        id: 'maker',
-        no: '02',
-        title: '自媒体',
-        tagline: '23 万关注 ｜ 年更博主',
+        title: 'Mijn projecten',
+        tagline: 'AI · Veilig browsen · 3D',
         items: [
           {
-            name: '我把工作室的玻璃墙改造成了游戏机',
-            meta: '1700 万 播放',
-            tags: ['B站每周必看', 'B站热搜'],
-            slug: 'glass-wall-arcade',
+            name: 'NextMealAI',
+            meta: 'AI-gedreven maaltijdplanner',
+            slug: 'nextmealai',
+            image: '/works/nextmealai-logo.png',
+            imageAlt: 'Logo van NextMealAI',
+            link: 'https://nextmealai.com',
+            tags: ['Gepersonaliseerde weekmenu’s', 'Recepten', 'Voedingswaarden', 'Boodschappenlijsten'],
+            description:
+              'Een AI-gedreven maaltijdplanner met gepersonaliseerde weekmenu’s, recepten, voedingswaarden en boodschappenlijsten. Ondersteunt vertalingen en metrische en imperiale maateenheden. De AI-modellen voor maaltijdsuggesties worden getraind en geoptimaliseerd op basis van gebruikersvoorkeuren en beoordelingen.',
           },
           {
-            name: '我把代码写入狗狗的衣服里',
-            meta: '900 万 播放',
-            tags: ['微博 / 抖音 / B站 三平台热搜榜'],
-            slug: 'dog-code-clothes',
+            name: 'Bobbel',
+            meta: 'Veilige browser voor kinderen van 3 tot 12 jaar',
+            slug: 'bobbel',
+            image: '/works/bobbel-logo.svg',
+            imageAlt: 'Bobbel-logo',
+            link: 'https://bobbol.nextmealai.com',
+            tags: ['Mini 3-5', 'Kids 6-9', 'Junior 10-12', 'Ouderpaneel', 'Klasmodus'],
+            description:
+              'Een veilige browser voor kinderen van 3 tot 12 jaar, bedoeld voor scholen in West-Vlaanderen. Met Mini (3-5), Kids (6-9) en Junior (10-12), een ouderpaneel en een klasmodus. Geen advertenties, geen tracking en geen gegevens over kinderen; alleen goedgekeurde websites.',
           },
           {
-            name: '我把 Switch 放大十倍，做成了智能猫窝',
-            meta: '500 万 播放',
-            tags: ['B站每周必看'],
-            slug: 'switch-cat-house',
+            name: '3D-portfolio',
+            meta: 'Dit 3D-cv',
+            slug: '3d-portfolio',
+            description: 'Dit portfolio is mijn cv in 3D-vorm.',
           },
-          { name: '我们在80年代的红白机游戏里结婚啦！！', slug: 'retro-game-wedding' },
-        ],
-        footer: '3D 建模 · 3D 打印 · PCB 设计 · 嵌入式开发 · 软件开发 · 动画包装',
-      },
-      {
-        id: 'product',
-        no: '03',
-        title: '产品',
-        tagline: 'ZOOOP',
-        items: [
-          { name: 'ZOOOP', meta: 'AI 原生创作平台', link: 'https://zooop.ai/', slug: 'zooop' },
-        ],
-      },
-      {
-        id: 'graphics',
-        no: '04',
-        title: '个人业余作品',
-        tagline: 'Raymarching · WebGL · Blender',
-        items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: '其他业余作品', slug: 'other-side-works' },
         ],
       },
     ],
   },
   en: {
-    title: 'Works',
-    closeLabel: 'Back',
-    openLabel: 'Explore',
+    title: 'Projects',
+    closeLabel: 'Close',
+    openLabel: 'Open project',
     hint: 'Keep scrolling',
-    awardsLabel: 'Awards',
-    visitLabel: 'Visit site',
-    detailPlaceholder: 'Your work description',
-    phImageLabel: 'Image / Video',
-    phButtonLabel: 'Link button',
-    countLabel: (n) => `${n} works`,
+    visitLabel: 'Visit project',
+    detailPlaceholder: 'More information about this project will be added later.',
+    countLabel: (n) => `${n} projects`,
     sections: [
       {
-        id: 'ad',
+        id: 'projects',
         no: '01',
-        title: 'Advertising',
-        tagline: 'HOTSAR · Bad Printer',
-        items: [
-          { name: 'Who’s Talking About Guqin', meta: 'Interactive', slug: 'guqin' },
-          { name: 'Lianhe Zaobao · Campus Time Machine', meta: 'Interactive', slug: 'time-machine' },
-          { name: 'Animation Reel', meta: 'Animation', slug: 'animation-collection' },
-          { name: 'Other works', slug: 'other-works' },
-        ],
-        awards: ['Tiger Roar', 'FWA', 'Awwwards'],
-      },
-      {
-        id: 'maker',
-        no: '02',
-        title: 'Content Creator',
-        tagline: '230K followers',
+        title: 'My projects',
+        tagline: 'AI · Safe browsing · 3D',
         items: [
           {
-            name: '“I Turned the Studio’s Glass Wall into a Game Console”',
-            meta: '17M views',
-            tags: ['Bilibili Weekly Picks', 'Bilibili Trending'],
-            slug: 'glass-wall-arcade',
+            name: 'NextMealAI',
+            meta: 'AI-driven meal planner',
+            slug: 'nextmealai',
+            image: '/works/nextmealai-logo.png',
+            imageAlt: 'NextMealAI logo',
+            link: 'https://nextmealai.com',
+            tags: ['Personalized weekly menus', 'Recipes', 'Nutritional values', 'Shopping lists'],
+            description:
+              'An AI-driven meal planner with personalized weekly menus, recipes, nutritional values, and shopping lists. Supports translations and metric and imperial measurement units. The AI models for meal recommendations are trained and optimized using user preferences and ratings.',
           },
           {
-            name: '“I Wrote Code into My Dog’s Clothes”',
-            meta: '9M views',
-            tags: ['Trending on Weibo / Douyin / Bilibili'],
-            slug: 'dog-code-clothes',
+            name: 'Bobbel',
+            meta: 'Safe browser for children aged 3 to 12',
+            slug: 'bobbel',
+            image: '/works/bobbel-logo.svg',
+            imageAlt: 'Bobbel logo',
+            link: 'https://bobbol.nextmealai.com',
+            tags: ['Mini 3-5', 'Kids 6-9', 'Junior 10-12', 'Parent panel', 'Classroom mode'],
+            description:
+              'A safe browser for children aged 3 to 12, for schools in West Flanders. Includes Mini (3-5), Kids (6-9), and Junior (10-12), a parent panel, and a classroom mode. No ads, no tracking, and no data about children; only approved websites.',
           },
           {
-            name: '“I Made a 10× Switch into a Smart Cat House”',
-            meta: '5M views',
-            tags: ['Bilibili Weekly Picks'],
-            slug: 'switch-cat-house',
+            name: '3D Portfolio',
+            meta: 'This 3D resume',
+            slug: '3d-portfolio',
+            description: 'This portfolio is my resume in 3D.',
           },
-          { name: '“We Got Married in an 80s Famicom Game!!”', slug: 'retro-game-wedding' },
-        ],
-        footer: 'Tech: 3D modeling · 3D printing · PCB design · embedded · software · motion graphics',
-      },
-      {
-        id: 'product',
-        no: '03',
-        title: 'Products',
-        tagline: 'ZOOOP',
-        items: [
-          { name: 'ZOOOP', meta: 'AI-native creation platform', link: 'https://zooop.ai/', slug: 'zooop' },
-        ],
-      },
-      {
-        id: 'graphics',
-        no: '04',
-        title: 'Side Projects',
-        tagline: 'Raymarching · WebGL · Blender',
-        items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: 'Other side projects', slug: 'other-side-works' },
         ],
       },
     ],
   },
 }
 
-// 板块配图（横向画廊每张卡片左侧的整高封面）。放到 public/works/covers/ 下。
-// 缺图时左栏用大编号渐变占位，放入图片后自动点亮。
-export const SECTION_COVERS: Record<string, string> = {
-  ad: `${import.meta.env.BASE_URL}works/covers/ad.jpg`,
-  maker: `${import.meta.env.BASE_URL}works/covers/maker.jpg`,
-  product: `${import.meta.env.BASE_URL}works/covers/product.jpg`,
-  graphics: `${import.meta.env.BASE_URL}works/covers/graphics.jpg`,
-}
-
-// 统计一个板块的作品数（items 或 groups 求和），用于索引行 hover 显示
-export function sectionCount(section: WorkSection): number {
-  if (section.items) return section.items.length
-  if (section.groups) return section.groups.reduce((n, g) => n + g.items.length, 0)
-  return 0
-}
+export const SECTION_COVERS: Record<string, string> = {}

@@ -11,3 +11,12 @@ deploy/
 # Blender 自动备份
 *.blend1
 *.blend2
+
+tools/
+
+# Local 3D portrait edit and its source texture previews
+/blender/model-review/
+/blender/ilyas_3d_person_refined.blend
+/blender/ilyas_3d_person_refined_preview.png
+/blender/inspect_ilyas_model.py
+/blender/retouch_ilyas_model.py
