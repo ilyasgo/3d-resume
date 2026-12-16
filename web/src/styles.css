@@ -251,43 +251,7 @@ canvas {
   color: var(--muted);
 }
 
-/* Keep the Dutch and English introduction easy to read. */
-.about[lang='nl'] .about-body {
-  font-family: 'Cormorant Upright', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(14px, 1.2vw, 17px);
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-}
-
-/* ---------- Taalwisselaar ---------- */
-.lang-toggle {
-  position: fixed;
-  top: 16px;
-  right: 18px;
-  z-index: 110;
-  min-width: 52px;
-  padding: 7px 16px;
-  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: rgba(12, 16, 24, 0.78);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.lang-toggle:hover {
-  color: var(--ink);
-  background: rgba(20, 26, 38, 0.92);
-  border-color: rgba(244, 241, 234, 0.3);
-}
-
-/* ---------- 履历时间轴 ---------- */
+/* ---------- Resume timeline ---------- */
 .resume {
   /* 正文与 resume 间距拉大约一倍 */
   padding: 20vh 24px 20vh;
@@ -416,12 +380,6 @@ canvas {
   font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--muted);
-}
-
-/* Nederlandse tijdlijntekst krijgt wat extra regelafstand. */
-.resume[lang='nl'] .tl-points li,
-.resume[lang='nl'] .tl-role {
-  line-height: 1.75;
 }
 
 /* ---------- 顶部署名小字 ---------- */
@@ -979,11 +937,6 @@ canvas {
 .wk-foot-val.accent {
   color: #ffd9b3;
   letter-spacing: 0.04em;
-}
-
-/* Nederlandse projectnamen krijgen wat extra regelafstand. */
-.works[lang='nl'] .wk-line-name {
-  line-height: 1.5;
 }
 
 .site-footer {

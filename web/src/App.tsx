@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import * as THREE from 'three'
@@ -20,53 +20,25 @@ function Backdrop() {
   )
 }
 
-type Lang = 'nl' | 'en'
-
-const COPY: Record<
-  Lang,
-  {
-    title: string
-    headline: string
-    contactLabel: string
-    contacts: { label: string; value: string; href?: string }[]
-    scroll: string
-    footer: string
-  }
-> = {
-  nl: {
-    title: 'Ilyas Goeminne',
-    headline: 'Oprichter en hoofdontwikkelaar van NextMealAI & Bobbel | Gepassioneerd door machine learning',
-    contactLabel: 'Contact',
-    contacts: [
-      { label: 'E-mail', value: 'ilyasgoeminne@gmail.com', href: 'mailto:ilyasgoeminne@gmail.com' },
-      { label: 'LinkedIn', value: 'linkedin.com/in/ilyas-goeminne', href: 'https://www.linkedin.com/in/ilyas-goeminne' },
-      { label: 'NextMealAI', value: 'nextmealai.com', href: 'https://nextmealai.com' },
-      { label: 'Bobbel', value: 'bobbol.nextmealai.com', href: 'https://bobbol.nextmealai.com' },
-      { label: 'GitHub', value: 'github.com/ilyasgo', href: 'https://github.com/ilyasgo' },
-      { label: 'Sociale media', value: '@ilyasgoeminne' },
-    ],
-    scroll: 'SCROLLEN',
-    footer: 'Originele 3D-portfoliocode door',
-  },
-  en: {
-    title: 'Ilyas Goeminne',
-    headline: 'Founder & Lead Developer at NextMealAI & Bobbel | Passionate about Machine Learning',
-    contactLabel: 'Contact',
-    contacts: [
-      { label: 'Email', value: 'ilyasgoeminne@gmail.com', href: 'mailto:ilyasgoeminne@gmail.com' },
-      { label: 'LinkedIn', value: 'linkedin.com/in/ilyas-goeminne', href: 'https://www.linkedin.com/in/ilyas-goeminne' },
-      { label: 'NextMealAI', value: 'nextmealai.com', href: 'https://nextmealai.com' },
-      { label: 'Bobbel', value: 'bobbol.nextmealai.com', href: 'https://bobbol.nextmealai.com' },
-      { label: 'GitHub', value: 'github.com/ilyasgo', href: 'https://github.com/ilyasgo' },
-      { label: 'Social media', value: '@ilyasgoeminne' },
-    ],
-    scroll: 'SCROLL',
-    footer: 'Original 3D portfolio code by',
-  },
+const COPY = {
+  title: 'About Ilyas',
+  headline: 'Founder & Lead Developer at NextMealAI & Bobbel | Passionate about Machine Learning',
+  contactLabel: 'Contact',
+  contacts: [
+    { label: 'Email', value: 'ilyasgoeminne@gmail.com', href: 'mailto:ilyasgoeminne@gmail.com' },
+    { label: 'LinkedIn', value: 'linkedin.com/in/ilyas-goeminne', href: 'https://www.linkedin.com/in/ilyas-goeminne' },
+    { label: 'NextMealAI', value: 'nextmealai.com', href: 'https://nextmealai.com' },
+    { label: 'Bobbel', value: 'bobbol.nextmealai.com', href: 'https://bobbol.nextmealai.com' },
+    { label: 'GitHub', value: 'github.com/ilyasgo', href: 'https://github.com/ilyasgo' },
+    { label: 'Social media', value: '@ilyasgoeminne' },
+    { label: 'Location', value: 'Wortegem-Petegem, Flanders, Belgium' },
+  ],
+  scroll: 'SCROLL',
+  footer: 'Original 3D portfolio code by',
 }
 
-function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
-  const copy = COPY[lang]
+function Hero({ cueOpacity }: { cueOpacity: MotionValue<number> }) {
+  const copy = COPY
   const { scrollY } = useScroll()
   // Keep the opening text sharp at scroll position zero; fade and blur it only as the page moves.
   const blur = useTransform(scrollY, [0, 240], ['blur(0px)', 'blur(16px)'])
@@ -78,7 +50,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
     <section className="hero">
       <motion.div
         className="about"
-        lang={lang}
+        lang="en"
         style={{ filter: blur, opacity }}
       >
         {/* Keep the entrance animation inside the scroll controlled layer. */}
@@ -90,7 +62,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
         </div>
       </motion.div>
       <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
-        <span className="scroll-cue-label">{COPY[lang].scroll}</span>
+        <span className="scroll-cue-label">{COPY.scroll}</span>
         <span className="scroll-cue-track">
           <span className="scroll-cue-dot" />
         </span>
@@ -99,10 +71,10 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
   )
 }
 
-function ContactSection({ lang }: { lang: Lang }) {
-  const copy = COPY[lang]
+function ContactSection() {
+  const copy = COPY
   return (
-    <section className="contact-section" lang={lang} aria-label={copy.contactLabel}>
+    <section className="contact-section" lang="en" aria-label={copy.contactLabel}>
       <h2 className="contact-title">{copy.contactLabel}</h2>
       <div className="contact-list">
         {copy.contacts.map((contact) =>
@@ -126,25 +98,11 @@ function ContactSection({ lang }: { lang: Lang }) {
   )
 }
 
-function LangToggle({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      className="lang-toggle"
-      onClick={onToggle}
-      aria-label={lang === 'nl' ? 'Schakel naar Engels' : 'Switch to Dutch'}
-    >
-      {lang === 'nl' ? 'English' : 'Dutch'}
-    </button>
-  )
-}
-
 export default function App() {
-  const [lang, setLang] = useState<Lang>('nl')
   useEffect(() => {
-    document.documentElement.lang = lang
-    document.title = `Ilyas Goeminne | ${lang === 'nl' ? '3D-portfolio' : '3D Portfolio'}`
-  }, [lang])
+    document.documentElement.lang = 'en'
+    document.title = 'Ilyas Goeminne | 3D Portfolio'
+  }, [])
   const { scrollY } = useScroll()
   // Fade the 3D scene as the works section enters the viewport.
   const worksRef = useRef(null)
@@ -211,9 +169,6 @@ export default function App() {
         aria-hidden="true"
       /> */}
 
-      {/* Nederlands is standaard; Engels blijft beschikbaar via de taalwisselaar. */}
-      <LangToggle lang={lang} onToggle={() => setLang((l) => (l === 'nl' ? 'en' : 'nl'))} />
-
       {/* 首屏装饰：发丝内框 + 四角定位标 + 角标元数据（随滚动淡出） */}
       <motion.div className="hero-chrome" style={{ opacity: heroChromeOpacity }} aria-hidden="true">
         <div className="hero-frame" />
@@ -224,12 +179,12 @@ export default function App() {
 
       {/* Scrollable content. */}
       <main className="content">
-        <Hero lang={lang} cueOpacity={cueOpacity} />
-        <Resume lang={lang} />
-        <Works lang={lang} innerRef={worksRef} />
-        <ContactSection lang={lang} />
-        <footer className="site-footer" lang={lang}>
-          {COPY[lang].footer}{' '}
+        <Hero cueOpacity={cueOpacity} />
+        <Resume />
+        <Works innerRef={worksRef} />
+        <ContactSection />
+        <footer className="site-footer" lang="en">
+          {COPY.footer}{' '}
           <a href="https://about.senbuzy.com" target="_blank" rel="noopener noreferrer">
             Sen Zheng
           </a>

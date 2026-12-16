@@ -14,133 +14,68 @@ interface ResumeEntry {
   groups?: ResumeGroup[]
 }
 
-const RESUME: Record<'nl' | 'en', { title: string; entries: ResumeEntry[] }> = {
-  nl: {
-    title: 'Curriculum vitae',
-    entries: [
-      {
-        period: 'januari 2022 tot juni 2026',
-        place: 'Sint-Paulusschool',
-        role: 'VWO · Natuurwetenschappen',
-      },
-      {
-        period: 'juni 2026 tot juni 2028',
-        place: 'Sint-Paulusschool',
-        role: 'VWO · Bedrijfsondersteunende informaticawetenschappen',
-      },
-      {
-        period: 'maart 2025 tot heden',
-        place: 'NextMealAI',
-        role: 'Oprichter & hoofdontwikkelaar',
-        points: [
-          'AI-gedreven maaltijdplanner met gepersonaliseerde weekmenu’s, recepten, voedingswaarden en boodschappenlijsten.',
-          'Ondersteunt vertalingen en zowel metrische als imperiale maateenheden.',
-          'Traint en optimaliseert AI-modellen voor slimme maaltijdsuggesties op basis van gebruikersvoorkeuren en beoordelingen.',
-          'Beheert de database, gebruikersinteracties, premiumfuncties, advertentie-integratie en abonnementsopties.',
-        ],
-      },
-      {
-        period: 'november 2026 tot heden',
-        place: 'Bobbel',
-        role: 'Oprichter & hoofdontwikkelaar',
-        points: [
-          'Veilige browser voor kinderen van 3 tot 12 jaar, bedoeld voor scholen in West-Vlaanderen.',
-          'Leeftijdsgroepen: Mini (3-5), Kids (6-9) en Junior (10-12), met een ouderpaneel en klasmodus.',
-          'Geen advertenties, geen tracking en geen gegevens over kinderen; alleen goedgekeurde websites.',
-        ],
-      },
-      {
-        period: 'Huidige focus',
-        place: 'Machine Learning & bedrijfsinformatica',
-        role: 'AI · Data-analyse · Appontwikkeling',
-        points: ['Praktische, schaalbare en continu geoptimaliseerde oplossingen.'],
-        groups: [
-          { heading: 'Topvaardigheden', items: ['Wiskunde', 'Java', 'Python', 'Machine Learning'] },
-          {
-            heading: 'Talen',
-            items: [
-              'Engels: volledig professioneel',
-              'Nederlands: moedertaal of tweetalig',
-              'Duits: basisvaardigheid',
-              'Frans: professionele werkvaardigheid',
-            ],
-          },
-          {
-            heading: 'Certificaten',
-            items: [
-              'Project: Deep Agents',
-              'Introductie tot Model Context Protocol',
-              'Certificaat van voltooiing: Claude 101',
-              'Google Analytics-certificering',
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  en: {
-    title: 'Resume',
-    entries: [
-      {
-        period: 'January 2022 to June 2026',
-        place: 'Sint-Paulusschool',
-        role: 'VWO · Natural Sciences',
-      },
-      {
-        period: 'June 2026 to June 2028',
-        place: 'Sint-Paulusschool',
-        role: 'VWO · Business-Support Informatics Sciences',
-      },
-      {
-        period: 'March 2025 to Present',
-        place: 'NextMealAI',
-        role: 'Founder & Lead Developer',
-        points: [
-          'AI-driven meal planner with personalized weekly menus, recipes, nutritional values, and shopping lists.',
-          'Supports translations and both metric and imperial measurement units.',
-          'Trains and optimizes AI models for smart meal recommendations based on user preferences and ratings.',
-          'Manages the database, user interactions, premium features, advertising integration, and subscription options.',
-        ],
-      },
-      {
-        period: 'November 2026 to Present',
-        place: 'Bobbel',
-        role: 'Founder & Lead Developer',
-        points: [
-          'Safe browser for children aged 3 to 12, for schools in West Flanders.',
-          'Age groups: Mini (3-5), Kids (6-9), and Junior (10-12), with a parent panel and classroom mode.',
-          'No ads, no tracking, and no data about children; only approved websites.',
-        ],
-      },
-      {
-        period: 'Current focus',
-        place: 'Machine Learning & Business Informatics',
-        role: 'AI · Data Analysis · App Development',
-        points: ['Practical, scalable, and continuously optimized solutions.'],
-        groups: [
-          { heading: 'Top Skills', items: ['Mathematics', 'Java', 'Python', 'Machine Learning'] },
-          {
-            heading: 'Languages',
-            items: [
-              'English: Full Professional',
-              'Dutch: Native or Bilingual',
-              'German: Elementary',
-              'French: Professional Working',
-            ],
-          },
-          {
-            heading: 'Certifications',
-            items: [
-              'Project: Deep Agents',
-              'Introduction to Model Context Protocol',
-              'Certificate of completion: Claude 101',
-              'Google Analytics Certification',
-            ],
-          },
-        ],
-      },
-    ],
-  },
+const RESUME: { title: string; entries: ResumeEntry[] } = {
+  title: 'Resume',
+  entries: [
+    {
+      period: 'January 2022 to June 2026',
+      place: 'Sint-Paulusschool',
+      role: 'VWO · Natural Sciences',
+    },
+    {
+      period: 'June 2026 to June 2028',
+      place: 'Sint-Paulusschool',
+      role: 'VWO · Business-Support Informatics Sciences',
+    },
+    {
+      period: 'March 2025 to Present',
+      place: 'NextMealAI',
+      role: 'Founder & Lead Developer',
+      points: [
+        'AI-driven meal planner with personalized weekly menus, recipes, nutritional values, and shopping lists.',
+        'Supports translations and both metric and imperial measurement units.',
+        'Trains and optimizes AI models for smart meal recommendations based on user preferences and ratings.',
+        'Manages the database, user interactions, premium features, advertising integration, and subscription options.',
+      ],
+    },
+    {
+      period: 'November 2026 to Present',
+      place: 'Bobbel',
+      role: 'Founder & Lead Developer',
+      points: [
+        'Safe browser for children aged 3 to 12, for schools in West Flanders.',
+        'Age groups: Mini (3-5), Kids (6-9), and Junior (10-12), with a parent panel and classroom mode.',
+        'No ads, no tracking, and no data about children; only approved websites.',
+      ],
+    },
+    {
+      period: 'Current focus',
+      place: 'Machine Learning & Business Informatics',
+      role: 'AI · Data Analysis · App Development',
+      points: ['Practical, scalable, and continuously optimized solutions.'],
+      groups: [
+        { heading: 'Top Skills', items: ['Mathematics', 'Java', 'Python', 'Machine Learning'] },
+        {
+          heading: 'Languages',
+          items: [
+            'English: Full Professional',
+            'Dutch: Native or Bilingual',
+            'German: Elementary',
+            'French: Professional Working',
+          ],
+        },
+        {
+          heading: 'Certifications',
+          items: [
+            'Project: Deep Agents',
+            'Introduction to Model Context Protocol',
+            'Certificate of completion: Claude 101',
+            'Google Analytics Certification',
+          ],
+        },
+      ],
+    },
+  ],
 }
 
 // The five résumé entries stay in the same order as the GLB focus nodes.
@@ -205,10 +140,10 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
   )
 }
 
-export default function Resume({ lang }: { lang: 'nl' | 'en' }) {
-  const data = RESUME[lang]
+export default function Resume() {
+  const data = RESUME
   return (
-    <section className="resume" lang={lang}>
+    <section className="resume" lang="en">
       <motion.h2
         className="resume-title"
         initial={{ opacity: 0, y: 20 }}
