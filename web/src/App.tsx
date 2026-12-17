@@ -31,7 +31,6 @@ const COPY = {
     { label: 'Bobbel', value: 'bobbol.nextmealai.com', href: 'https://bobbol.nextmealai.com' },
     { label: 'GitHub', value: 'github.com/ilyasgo', href: 'https://github.com/ilyasgo' },
     { label: 'Social media', value: '@ilyasgoeminne' },
-    { label: 'Location', value: 'Wortegem-Petegem, Flanders, Belgium' },
   ],
   scroll: 'SCROLL',
   footer: 'Original 3D portfolio code by',
